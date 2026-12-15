@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "plugins": [
+    { "name": "docker", "kind": "drydock", "repo": "goharbormaster/drydock-docker", "latest": null },
+    { "name": "ec2", "kind": "drydock", "repo": "goharbormaster/drydock-ec2", "latest": null },
+    { "name": "hetzner", "kind": "drydock", "repo": "goharbormaster/drydock-hetzner", "latest": null },
+    { "name": "incus", "kind": "drydock", "repo": "goharbormaster/drydock-incus", "latest": null },
+    { "name": "libvirt", "kind": "drydock", "repo": "goharbormaster/drydock-libvirt", "latest": null },
+    { "name": "mock", "kind": "drydock", "repo": "goharbormaster/drydock-mock", "latest": null },
+    { "name": "openstack", "kind": "drydock", "repo": "goharbormaster/drydock-openstack", "latest": null },
+    { "name": "proxmox", "kind": "drydock", "repo": "goharbormaster/drydock-proxmox", "latest": null },
+    { "name": "vmware-workstation", "kind": "drydock", "repo": "goharbormaster/drydock-vmware-workstation", "latest": null },
+    { "name": "vsphere", "kind": "drydock", "repo": "goharbormaster/drydock-vsphere", "latest": null },
+    { "name": "email", "kind": "barrelman", "repo": "goharbormaster/barrelman-email", "latest": "v1.0.0" },
+    { "name": "telegram", "kind": "barrelman", "repo": "goharbormaster/barrelmen-telegram", "latest": null },
+    { "name": "webhook", "kind": "barrelman", "repo": "goharbormaster/barrelmen-webhook", "latest": null }
+  ]
+}

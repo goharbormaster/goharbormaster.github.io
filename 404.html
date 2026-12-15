@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-theme="default-dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lost at sea — HarborMaster</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/logos/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/logos/favicon.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    try {
+      var t = localStorage.getItem("hm_site_theme");
+      if (t === "default-light" || t === "default-dark") {
+        document.documentElement.setAttribute("data-theme", t);
+      }
+    } catch (e) { /* default-dark stands */ }
+  </script>
+  <style>
+    .lost { min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 48px 20px; }
+    .lost img { width: 96px; height: 96px; }
+    .lost h1 { margin: 14px 0 4px; font-size: 28px; }
+    .lost p { margin: 0 0 22px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="lost">
+    <img class="logo-dark-mode" src="/assets/logos/icons/logo-128-dark.png" alt="">
+    <img class="logo-light-mode" src="/assets/logos/icons/logo-128.png" alt="">
+    <h1>Lost at sea</h1>
+    <p>You&rsquo;ve sailed off the chart — this page doesn&rsquo;t exist.</p>
+    <a class="btn btn-primary" href="/">Back to harbor</a>
+  </div>
+</body>
+</html>
