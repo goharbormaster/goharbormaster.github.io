@@ -12,7 +12,7 @@
     { "name": "vmware-workstation", "kind": "drydock", "repo": "goharbormaster/drydock-vmware-workstation", "latest": "v1.0.1" },
     { "name": "vsphere", "kind": "drydock", "repo": "goharbormaster/drydock-vsphere", "latest": "v1.0.1" },
     { "name": "email", "kind": "barrelman", "repo": "goharbormaster/barrelman-email", "latest": "v1.0.1" },
-    { "name": "telegram", "kind": "barrelman", "repo": "goharbormaster/barrelmen-telegram", "latest": "v1.0.1" },
-    { "name": "webhook", "kind": "barrelman", "repo": "goharbormaster/barrelmen-webhook", "latest": "v1.0.1" }
+    { "name": "telegram", "kind": "barrelman", "repo": "goharbormaster/barrelman-telegram", "latest": "v1.0.1" },
+    { "name": "webhook", "kind": "barrelman", "repo": "goharbormaster/barrelman-webhook", "latest": "v1.0.1" }
   ]
 }
