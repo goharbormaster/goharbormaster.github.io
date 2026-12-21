@@ -35,6 +35,10 @@
       <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
       </button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
       <nav class="site-nav" id="siteNav" aria-label="Main">
         <a href="#features">Features</a>
         <a href="#how">How it works</a>
@@ -46,10 +50,6 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
           GitHub
         </a>
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
       </nav>
     </div>
   </header>
@@ -59,7 +59,7 @@
     <section class="hero">
       <div class="container hero-inner">
         <p class="hero-badge reveal" style="--d:.05s">
-          <span class="badge">v1.0.0</span>
+          <span class="badge">v1.1.0</span>
           <span>1.x &ldquo;Maiden Voyage&rdquo;</span>
         </p>
         <h1 class="reveal" style="--d:.12s">One helm for your <span class="accent">whole fleet</span></h1>
@@ -144,17 +144,22 @@
           <article class="card reveal">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><line x1="12" x2="12" y1="22" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg></span>
             <h3>Provision anywhere</h3>
-            <p>Drydock plugins create VMs on hypervisors, clouds, or bare metal; HarborMaster joins nodes over SSH with kubeadm, kube-vip HA, your choice of CNI, and your choice of container runtime (CRI) — containerd by default, CRI-O via its catalog install script. Per-node network/disk schemas come from each plugin. Drydocks are written by the community against one stable SDK — <a href="https://github.com/goharbormaster/harbormaster/blob/main/docs/drydocks.md" target="_blank" rel="noopener">build your own</a>.</p>
+            <p>Drydock plugins create VMs on hypervisors, clouds, or bare metal; HarborMaster joins nodes over SSH with kubeadm, kube-vip HA, your choice of CNI (Flannel, Calico, Cilium, Antrea, Kube-router), container runtime (containerd, CRI-O, cri-dockerd) and storage CSI from the catalog. Per-node network/disk schemas come from each plugin. Drydocks are written by the community against one stable SDK — <a href="https://github.com/goharbormaster/harbormaster/blob/main/docs/drydocks.md" target="_blank" rel="noopener">build your own</a>.</p>
           </article>
           <article class="card reveal">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
             <h3>Day-2 operations</h3>
-            <p>Start/stop/reboot/destroy, stepwise kubeadm upgrades guarded by Pluto deprecation scans, node cordon/drain, live YAML editing, pod logs — and an effective status that reads <em>Degraded</em> when nodes go NotReady.</p>
+            <p>Start/stop/reboot/destroy, stepwise kubeadm upgrades guarded by Pluto deprecation scans, node cordon/drain, live YAML editing, pod logs — and an effective status that reads <em>Degraded</em> when nodes go NotReady. A Structure view maps every installed app to the Kubernetes objects it owns.</p>
           </article>
           <article class="card reveal">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
             <h3>App delivery</h3>
-            <p>A built-in catalog of 50+ apps — Helm charts, Kustomize bundles and plain manifests — with declared fields, generated secrets reused across upgrades, and dependency auto-install. Bring your own git repositories too.</p>
+            <p>A built-in catalog of 60 apps — Helm charts, Kustomize bundles and plain manifests — with declared fields, generated secrets reused across upgrades, and dependency auto-install.             <p>Bring your own git repositories too.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
+            <h3>Cluster blueprints</h3>
+            <p>Save a complete cluster specification - drydock, pools, CNI/CRI/CSI, versions and the app set - as a reusable blueprint. Builtin starters, a form editor, YAML import/export and a review-first create flow; save any existing cluster as a blueprint from its Settings tab.</p>
           </article>
           <article class="card reveal">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg></span>
@@ -169,17 +174,17 @@
           <article class="card reveal">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
             <h3>Monitoring &amp; metrics</h3>
-            <p>Fleet, domain and cluster dashboards with capacity trends and live gauges, job history with JSON/CSV audit export, plus an authenticated Prometheus exporter at <code>GET /metrics</code> sharing the same cached snapshot.</p>
+            <p>Fleet, domain and cluster dashboards with capacity trends and live gauges, job history with JSON/CSV audit export, plus an authenticated Prometheus exporter at <code>GET /metrics</code> sharing the same cached snapshot. Imported and bare-metal clusters report their live apiserver capacity instead of zero.</p>
           </article>
           <article class="card reveal">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
             <h3>Barrelman alerting</h3>
-            <p>Notification plugins (log, Telegram, email, webhook) with routing rules, message templates, and independent global/domain/cluster scopes — plus ready-made bundles for scans, jobs, and autoscaler events. Community-written barrelmen plug into the same SDK.</p>
+            <p>Notification plugins (log, Telegram, email, webhook, Discord, Slack) with routing rules, message templates, and independent global/domain/cluster scopes — plus ready-made bundles for scans, jobs, and autoscaler events. Community-written barrelmen plug into the same SDK.</p>
           </article>
           <article class="card reveal">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
             <h3>Security &amp; RBAC</h3>
-            <p>Local users and tokens, OIDC SSO, native LDAP/LDAPS, per-cluster webhook auth with short-lived kubeconfigs — and one fine-grained permission model enforced by the API and mirrored in the UI.</p>
+            <p>Local users and tokens, OIDC SSO, native LDAP/LDAPS, per-cluster webhook auth with short-lived kubeconfigs, native HTTPS serving with certificate management, directory groups mapped onto local groups, API tokens gated by <code>api:access</code> — and one fine-grained permission model enforced by the API and mirrored in the UI.</p>
           </article>
           <article class="card reveal">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
@@ -189,7 +194,7 @@
           <article class="card reveal">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></span>
             <h3>One selected store</h3>
-            <p>Every entity — settings, clusters, tokens, users, groups, jobs, domains, bare-metal hosts, quartermaster entries — lives on JSON files by default or one Postgres/MySQL backend, imported automatically on first SQL start.</p>
+            <p>Every entity — settings, clusters, tokens, users, groups, jobs, domains, bare-metal hosts, quartermaster entries — lives on JSON files by default or one Postgres/MySQL backend, imported automatically on first SQL start. Login sessions persist there too (or in an optional Redis), and schema changes apply through versioned migrations.
           </article>
         </div>
       </div>
@@ -207,9 +212,18 @@
           Barrelmen (<code>.hbp</code>) share the SDK for alerting.
         </p>
         <ul class="chips reveal">
-          <li>VMware Workstation</li><li>Proxmox VE</li><li>Hetzner Cloud</li><li>vSphere</li>
-          <li>Incus</li><li>Docker (dind)</li><li>libvirt / KVM</li><li>OpenStack</li>
-          <li>AWS EC2</li><li>Mock (tests)</li><li>+ more from the community</li>
+          <li><a href="https://github.com/goharbormaster/drydock-vmware-workstation" target="_blank" rel="noopener">VMware Workstation</a></li>
+          <li><a href="https://github.com/goharbormaster/drydock-proxmox" target="_blank" rel="noopener">Proxmox VE</a></li>
+          <li><a href="https://github.com/goharbormaster/drydock-hetzner" target="_blank" rel="noopener">Hetzner Cloud</a></li>
+          <li><a href="https://github.com/goharbormaster/drydock-vsphere" target="_blank" rel="noopener">vSphere</a></li>
+          <li><a href="https://github.com/goharbormaster/drydock-incus" target="_blank" rel="noopener">Incus</a></li>
+          <li><a href="https://github.com/goharbormaster/drydock-docker" target="_blank" rel="noopener">Docker (dind)</a></li>
+          <li><a href="https://github.com/goharbormaster/drydock-libvirt" target="_blank" rel="noopener">libvirt / KVM</a></li>
+          <li><a href="https://github.com/goharbormaster/drydock-openstack" target="_blank" rel="noopener">OpenStack</a></li>
+          <li><a href="https://github.com/goharbormaster/drydock-ec2" target="_blank" rel="noopener">AWS EC2</a></li>
+          <li><a href="https://github.com/goharbormaster/drydock-kubevirt" target="_blank" rel="noopener">KubeVirt</a></li>
+          <li><a href="https://github.com/goharbormaster/drydock-mock" target="_blank" rel="noopener">Mock (tests)</a></li>
+          <li>+ more from the community</li>
         </ul>
         <p class="section-sub reveal">Multi-placement where it matters — datacenters, nodes, locations and subnets round-robin across nodes. Your platform missing? <a href="https://github.com/goharbormaster/harbormaster/blob/main/docs/drydocks.md" target="_blank" rel="noopener">Write your own drydock</a> against the public SDK in <code>pkg/plugins</code> — the guide walks through the contract, schemas, and a minimal skeleton.</p>
         <div class="grid cards trio">
@@ -244,9 +258,9 @@
           Drydocks (<code>.hdp</code>) share the SDK for provisioning.
         </p>
         <ul class="chips reveal">
-          <li>Log (built-in)</li><li>Telegram</li><li>Email</li><li>Webhook</li><li>+ more from the community</li>
+          <li>Log (built-in)</li><li><a href="https://github.com/goharbormaster/barrelman-telegram" target="_blank" rel="noopener">Telegram</a></li><li><a href="https://github.com/goharbormaster/barrelman-email" target="_blank" rel="noopener">Email</a></li><li><a href="https://github.com/goharbormaster/barrelman-webhook" target="_blank" rel="noopener">Webhook</a></li><li><a href="https://github.com/goharbormaster/barrelman-discord" target="_blank" rel="noopener">Discord</a></li><li><a href="https://github.com/goharbormaster/barrelman-slack" target="_blank" rel="noopener">Slack</a></li><li>+ more from the community</li>
         </ul>
-        <p class="section-sub reveal">Scopes never inherit — global, domain, and cluster scopes each carry their own enable toggle, connections, templates, and rules. Events cover job lifecycle, autoscaler scaling, degraded/recovered transitions, scan completions, plugin installs, bare-metal hosts, domains, and failed sign-ins. Your channel missing? <a href="https://github.com/goharbormaster/harbormaster/blob/main/docs/barrelmen.md" target="_blank" rel="noopener">Write your own barrelman</a> against the public SDK in <code>pkg/plugins</code> — the guide walks through the contract, routing, and a minimal skeleton.</p>
+        <p class="section-sub reveal">Scopes never inherit — global, domain, and cluster scopes each carry their own enable toggle, connections, templates, and rules. Events cover job lifecycle, app installs and uninstalls, autoscaler scaling, degraded/recovered transitions, scan completions, plugin installs, bare-metal hosts, domains, admin actions, and lockouts. Your channel missing? <a href="https://github.com/goharbormaster/harbormaster/blob/main/docs/barrelmen.md" target="_blank" rel="noopener">Write your own barrelman</a> against the public SDK in <code>pkg/plugins</code> — the guide walks through the contract, routing, and a minimal skeleton.</p>
         <div class="grid cards trio">
           <article class="card reveal">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
@@ -304,6 +318,14 @@
             <img src="assets/screenshots/monitoring.png" alt="Monitoring dashboard" loading="lazy">
             <figcaption>Monitoring — fleet capacity KPIs and trends</figcaption>
           </figure>
+          <figure class="shot reveal zoomable" tabindex="0" role="button" aria-label="Enlarge screenshot: Cluster blueprints" data-caption="Blueprints - reusable cluster specs with starter templates">
+            <img src="assets/screenshots/blueprints.png" alt="Cluster blueprints list" loading="lazy">
+            <figcaption>Blueprints - reusable cluster specs with starter templates</figcaption>
+          </figure>
+          <figure class="shot reveal zoomable" tabindex="0" role="button" aria-label="Enlarge screenshot: Cluster structure" data-caption="Structure - app dependency graph with per-app objects">
+            <img src="assets/screenshots/structure.png" alt="Cluster structure graph" loading="lazy">
+            <figcaption>Structure - app dependency graph, drilling into each app's objects</figcaption>
+          </figure>
           <figure class="shot reveal zoomable" tabindex="0" role="button" aria-label="Enlarge screenshot: Installed drydock plugins" data-caption="Installed drydock plugins — schemas at a glance">
             <img src="assets/screenshots/drydocks.png" alt="Installed drydock plugins" loading="lazy">
             <figcaption>Installed drydock plugins — schemas at a glance</figcaption>
@@ -351,7 +373,7 @@
   -e HARBORMASTER_AUTH_USERNAME=admin \
   -e HARBORMASTER_AUTH_PASSWORD='choose-a-password' \
   -e HARBORMASTER_QUARTERMASTER_KEY="$(openssl rand -hex 32)" \
-  ghcr.io/goharbormaster/harbormaster:1.0.0 \
+  ghcr.io/goharbormaster/harbormaster:1.1.0 \
   serve --data-dir /data</code></pre>
         </div>
 
@@ -366,7 +388,7 @@
           <pre id="codeHelm"><code>helm install harbormaster oci://ghcr.io/goharbormaster/charts/harbormaster \
   -n harbormaster --create-namespace \
   --set image.repository=ghcr.io/goharbormaster/harbormaster \
-  --set image.tag=1.0.0 \
+  --set image.tag=1.1.0 \
   --set secrets.authToken="$(openssl rand -hex 24)" \
   --set secrets.quartermasterKey="$(openssl rand -hex 32)" \
   --set ingress.enabled=true \
@@ -446,7 +468,7 @@ harbormaster apply -f harbor.yaml</code></pre>
     </div>
     <div class="container footer-base">
       <span>© <span id="year">2026</span> HarborMaster contributors · Written in Go with a React UI</span>
-      <span>v1.0.0 “Maiden Voyage”</span>
+      <span>v1.1.0 “Maiden Voyage”</span>
     </div>
   </footer>
 

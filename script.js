@@ -15,7 +15,17 @@
         root.getAttribute("data-theme") === "default-light"
           ? "default-dark"
           : "default-light";
-      root.setAttribute("data-theme", next);
+      // Cross-fade the whole page through the View Transitions API
+      // (GPU-composited snapshot; instant switch where unsupported).
+      var apply = function () {
+        root.setAttribute("data-theme", next);
+      };
+      if (document.startViewTransition &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.startViewTransition(apply);
+      } else {
+        apply();
+      }
       try {
         localStorage.setItem("hm_site_theme", next);
       } catch (e) { /* storage unavailable — theme applies for this visit */ }
