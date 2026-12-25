@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HarborMaster (h10r) — One helm for your whole fleet</title>
-  <meta name="description" content="HarborMaster is a self-hosted Kubernetes control plane in a single Go binary: provision VMs through drydock plugins, bootstrap with kubeadm, deliver apps from a built-in catalog, autoscale nodes, and watch everything from one UI.">
+  <meta name="description" content="HarborMaster is a self-hosted Kubernetes control plane in a single Go binary: provision VMs through drydock plugins, bootstrap with kubeadm, deliver apps and bundles from a built-in catalog, manage networks and DNS, autoscale nodes, and watch everything from one UI.">
   <meta property="og:title" content="HarborMaster (h10r) — One helm for your whole fleet">
-  <meta property="og:description" content="Single-binary Kubernetes control plane: drydock provisioning, kubeadm bootstrap, app catalog, node autoscaler, barrelman alerting, monitoring and a Prometheus exporter.">
+  <meta property="og:description" content="Single-binary Kubernetes control plane: drydock provisioning, kubeadm bootstrap, app catalog and bundles, networks and DNS, node autoscaler, barrelman alerting, monitoring and a Prometheus exporter.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://goharbormaster.github.io/">
   <meta property="og:image" content="https://goharbormaster.github.io/assets/logos/logo-with-caption-512-dark.png">
@@ -59,7 +59,7 @@
     <section class="hero">
       <div class="container hero-inner">
         <p class="hero-badge reveal" style="--d:.05s">
-          <span class="badge">v1.1.0</span>
+          <span class="badge">v1.2.0</span>
           <span>1.x &ldquo;Maiden Voyage&rdquo;</span>
         </p>
         <h1 class="reveal" style="--d:.12s">One helm for your <span class="accent">whole fleet</span></h1>
@@ -85,7 +85,7 @@
         <dl class="stats reveal" style="--d:.36s">
           <div><dt data-count="1" data-suffix="">1</dt><dd>Go binary — UI, API, CLI, jobs</dd></div>
           <div><dt>&infin;</dt><dd>room for community drydocks &amp; barrelmen</dd></div>
-          <div><dt data-count="50" data-suffix="+">50+</dt><dd>built-in catalog apps</dd></div>
+          <div><dt data-count="71" data-suffix="">71</dt><dd>built-in catalog apps</dd></div>
           <div><dt data-count="10" data-suffix="k">10k</dt><dd>clusters measured (automated tests)</dd></div>
         </dl>
       </div>
@@ -154,7 +154,7 @@
           <article class="card reveal">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
             <h3>App delivery</h3>
-            <p>A built-in catalog of 60 apps — Helm charts, Kustomize bundles and plain manifests — with declared fields, generated secrets reused across upgrades, and dependency auto-install.             <p>Bring your own git repositories too.</p>
+            <p>A built-in catalog of 71 apps — Helm charts, Kustomize bundles and plain manifests — with declared fields, generated secrets reused across upgrades, dependency auto-install, chart version picking and editable values for installed releases. Bring your own git repositories too.</p>
           </article>
           <article class="card reveal">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
@@ -174,7 +174,7 @@
           <article class="card reveal">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
             <h3>Monitoring &amp; metrics</h3>
-            <p>Fleet, domain and cluster dashboards with capacity trends and live gauges, job history with JSON/CSV audit export, plus an authenticated Prometheus exporter at <code>GET /metrics</code> sharing the same cached snapshot. Imported and bare-metal clusters report their live apiserver capacity instead of zero.</p>
+            <p>Fleet, domain and cluster dashboards with capacity trends and live gauges, job history with JSON/CSV audit export, plus an authenticated Prometheus exporter at <code>GET /metrics</code> sharing the same cached snapshot. Trends come from server-side samples in the shared entity store (one per cluster and minute, retention up to 90 days), so they survive reloads and agree across HA replicas. Imported and bare-metal clusters report their live apiserver capacity instead of zero.</p>
           </article>
           <article class="card reveal">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
@@ -189,12 +189,32 @@
           <article class="card reveal">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
             <h3>Quartermaster</h3>
-            <p>Quartermaster — HarborMaster's encrypted secret store (top-level view) — keeps SSH passwords and private keys envelope-encrypted in the selected store — write-only, never readable via the API — and SSH forms reference entries by name, decrypted only at operation time. The webhook signing key is custodied the same way.</p>
+            <p>Quartermaster — the encrypted secret store — custodies SSH keys, webhook secrets, OIDC tokens and app secrets, referenced as <code>qm:&lt;id&gt;</code> or <code>{{ Quartermaster.name }}</code> from plugin configs, settings and app values, resolved only at use time. Credential fields get a picker, and the view tracks expiry, rotation and references.</p>
           </article>
           <article class="card reveal">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></span>
             <h3>One selected store</h3>
             <p>Every entity — settings, clusters, tokens, users, groups, jobs, domains, bare-metal hosts, quartermaster entries — lives on JSON files by default or one Postgres/MySQL backend, imported automatically on first SQL start. Login sessions persist there too (or in an optional Redis), and schema changes apply through versioned migrations.
+          </article>
+          <article class="card reveal">
+            <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></span>
+            <h3>Networks &amp; DNS</h3>
+            <p>Address pools with computed usage, authoritative DNS zones (forward and PTR) built from the fleet, an embedded DNS server (UDP/TCP, AXFR with TSIG, allow-listed forwarding), an ExternalDNS webhook and an app ingress relay — reach <code>https://app.example.com</code> without MetalLB or nginx.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+            <h3>App bundles</h3>
+            <p>Curated, ordered app sets — 16 built-in bundles from base to full, uploaded or synced from a repository. One wizard installs a bundle as a single server-side job, each app after the previous release is ready; <code>extends</code> ordering and <code>a|b</code> alternatives resolve for you.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></span>
+            <h3>Bilge, the garbage collector</h3>
+            <p>Scans a cluster for stale objects — finished jobs, evicted pods, orphans, unused CRDs/PVCs/PVs, empty namespaces — and deletes only what you confirm, UID-matched. Per-type Safe/Dangerous rules, a protection window, and optional automatic cleanup on a schedule.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg></span>
+            <h3>Vulnerability scans</h3>
+            <p>Trivy scans per cluster with results persisted across restarts, scans running in parallel, severity filters, CVE links and &ldquo;used by&rdquo; jumps into the Resources tab — and a clear message for images that exist only on a node.</p>
           </article>
         </div>
       </div>
@@ -334,17 +354,17 @@
             <img src="assets/screenshots/barrelmen.png" alt="Installed barrelmen plugins" loading="lazy">
             <figcaption>Installed barrelmen — scoped alert routing</figcaption>
           </figure>
-          <figure class="shot reveal zoomable" tabindex="0" role="button" aria-label="Enlarge screenshot: App catalog" data-caption="App catalog — 54 built-in apps with requirements">
+          <figure class="shot reveal zoomable" tabindex="0" role="button" aria-label="Enlarge screenshot: App catalog" data-caption="App catalog — 71 built-in apps with requirements">
             <img src="assets/screenshots/apps.png" alt="App catalog" loading="lazy">
-            <figcaption>App catalog — 54 built-in apps with requirements</figcaption>
+            <figcaption>App catalog — 71 built-in apps with requirements</figcaption>
           </figure>
           <figure class="shot reveal zoomable" tabindex="0" role="button" aria-label="Enlarge screenshot: Jobs history" data-caption="Jobs — history with live logs and per-job cancel">
             <img src="assets/screenshots/jobs.png" alt="Jobs history" loading="lazy">
             <figcaption>Jobs — history with live logs and per-job cancel</figcaption>
           </figure>
-          <figure class="shot reveal zoomable" tabindex="0" role="button" aria-label="Enlarge screenshot: Quartermaster secret store" data-caption="Quartermaster — encrypted secret store for SSH secrets">
+          <figure class="shot reveal zoomable" tabindex="0" role="button" aria-label="Enlarge screenshot: Quartermaster secret store" data-caption="Quartermaster — encrypted store, references and rotation">
             <img src="assets/screenshots/quartermaster.png" alt="Quartermaster secret store" loading="lazy">
-            <figcaption>Quartermaster — encrypted secret store</figcaption>
+            <figcaption>Quartermaster — encrypted store, references and rotation</figcaption>
           </figure>
           <figure class="shot reveal zoomable" tabindex="0" role="button" aria-label="Enlarge screenshot: User settings dialog" data-caption="User settings — profile, theme and preferences">
             <img src="assets/screenshots/user-settings.png" alt="User settings dialog" loading="lazy">
@@ -373,7 +393,7 @@
   -e HARBORMASTER_AUTH_USERNAME=admin \
   -e HARBORMASTER_AUTH_PASSWORD='choose-a-password' \
   -e HARBORMASTER_QUARTERMASTER_KEY="$(openssl rand -hex 32)" \
-  ghcr.io/goharbormaster/harbormaster:1.1.0 \
+  ghcr.io/goharbormaster/harbormaster:1.2.0 \
   serve --data-dir /data</code></pre>
         </div>
 
@@ -388,7 +408,7 @@
           <pre id="codeHelm"><code>helm install harbormaster oci://ghcr.io/goharbormaster/charts/harbormaster \
   -n harbormaster --create-namespace \
   --set image.repository=ghcr.io/goharbormaster/harbormaster \
-  --set image.tag=1.1.0 \
+  --set image.tag=1.2.0 \
   --set secrets.authToken="$(openssl rand -hex 24)" \
   --set secrets.quartermasterKey="$(openssl rand -hex 32)" \
   --set ingress.enabled=true \
@@ -468,7 +488,7 @@ harbormaster apply -f harbor.yaml</code></pre>
     </div>
     <div class="container footer-base">
       <span>© <span id="year">2026</span> HarborMaster contributors · Written in Go with a React UI</span>
-      <span>v1.1.0 “Maiden Voyage”</span>
+      <span>v1.2.0 “Maiden Voyage”</span>
     </div>
   </footer>
 

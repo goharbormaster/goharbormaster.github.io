@@ -8,7 +8,7 @@ plus copied logo/favicon/screenshot assets under `assets/` (keep them in sync
 with the main repository's `assets/` when they change).
 
 Styling mirrors the app's **Default** theme family (same palette variables as
-`frontend-react/src/index.css` in the main repo), with a dark/light toggle.
+`frontend/src/index.css` in the main repo), with a dark/light toggle.
 
 ## Preview locally
 

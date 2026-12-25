@@ -1,5 +1,5 @@
 /* HarborMaster site — Default theme palette, copied from the app
-   (frontend-react/src/index.css :root / [data-theme="default-light"]). */
+   (frontend/src/index.css :root / [data-theme="default-light"]). */
 :root {
   --bg: #0f172a;
   --card: #1e293b;
