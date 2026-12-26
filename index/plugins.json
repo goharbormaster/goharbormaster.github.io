@@ -11,8 +11,11 @@
     { "name": "proxmox", "kind": "drydock", "repo": "goharbormaster/drydock-proxmox", "latest": "v1.0.1" },
     { "name": "vmware-workstation", "kind": "drydock", "repo": "goharbormaster/drydock-vmware-workstation", "latest": "v1.0.1" },
     { "name": "vsphere", "kind": "drydock", "repo": "goharbormaster/drydock-vsphere", "latest": "v1.0.1" },
+    { "name": "kubevirt", "kind": "drydock", "repo": "goharbormaster/drydock-kubevirt", "latest": "v1.0.0" },
     { "name": "email", "kind": "barrelman", "repo": "goharbormaster/barrelman-email", "latest": "v1.0.1" },
     { "name": "telegram", "kind": "barrelman", "repo": "goharbormaster/barrelman-telegram", "latest": "v1.0.1" },
-    { "name": "webhook", "kind": "barrelman", "repo": "goharbormaster/barrelman-webhook", "latest": "v1.0.1" }
+    { "name": "webhook", "kind": "barrelman", "repo": "goharbormaster/barrelman-webhook", "latest": "v1.0.1" },
+    { "name": "discord", "kind": "barrelman", "repo": "goharbormaster/barrelman-discord", "latest": "v1.0.0" },
+    { "name": "slack", "kind": "barrelman", "repo": "goharbormaster/barrelman-slack", "latest": "v1.0.0" }
   ]
 }
